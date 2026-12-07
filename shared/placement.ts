@@ -72,8 +72,8 @@ export interface TaskPlacement {
 export const placeKindOf = (boxId: string): PlaceKind =>
   boxId === LOCAL_BOX_ID ? "local" : isGpuBox(boxId) ? "gpu" : isDockerBox(boxId) ? "docker" : isMachineBox(boxId) ? "ssh" : "box"
 
-/** The place a runner's turns go to. */
-export const RUNNER_PLACE: Record<Runner, PlaceKind> = { local: "local", box: "box", gpu: "gpu", docker: "docker", ssh: "ssh" }
+/** The place a runner's turns go to. boxd machines are worker boxes too, so their turns go to the box place. */
+export const RUNNER_PLACE: Record<Runner, PlaceKind> = { local: "local", box: "box", boxd: "box", gpu: "gpu", docker: "docker", ssh: "ssh" }
 
 /** The provider's name, as the chip leads with it. */
 export const PLACE_NAME: Record<PlaceKind, string> = { local: "This computer", box: "Upstash", gpu: "RunPod", docker: "Docker", ssh: "SSH" }

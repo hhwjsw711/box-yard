@@ -4,7 +4,7 @@ import type { SettingSource } from "./types.js"
 import type { DefaultProvider, Runner, SetupRunner } from "./runner.js"
 import type { PluginState } from "./plugins.js"
 
-export const CREDENTIAL_KEYS = ["upstashBoxApiKey", "claudeOauthToken", "anthropicApiKey", "codexAuthJson", "codexApiKey", "cursorApiKey", "opencodeAuthJson", "githubToken", "runpodApiKey", "vastApiKey", "daytonaApiKey"] as const
+export const CREDENTIAL_KEYS = ["upstashBoxApiKey", "boxdApiKey", "claudeOauthToken", "anthropicApiKey", "codexAuthJson", "codexApiKey", "cursorApiKey", "opencodeAuthJson", "githubToken", "runpodApiKey", "vastApiKey", "daytonaApiKey"] as const
 export type CredentialKey = (typeof CREDENTIAL_KEYS)[number]
 
 /**
@@ -203,6 +203,13 @@ export const CREDENTIAL_INFO: Record<
     placeholder: "Paste your Box API key",
     help: "The isolated cloud boxes your agents work in.",
     link: { href: "https://console.upstash.com", label: "Create one in the Upstash console" },
+  },
+  boxdApiKey: {
+    label: "boxd API key",
+    env: "BOXD_API_KEY",
+    placeholder: "bxd_…",
+    help: "Optional: lets projects run on boxd machines (Settings › Box providers).",
+    link: { href: "https://boxd.sh", label: "Create one at boxd.sh" },
   },
   claudeOauthToken: {
     label: "Claude subscription token",

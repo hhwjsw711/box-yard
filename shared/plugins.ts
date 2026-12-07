@@ -11,7 +11,7 @@ export const HARNESS_PLUGINS = AGENT_CLIS
 export type HarnessPlugin = AgentCli
 
 /** Runner plugins are the physical environments a task runs in (server/taskEnvironment.ts ENVIRONMENT_TYPES). */
-export const RUNNER_PLUGINS = ["local", "upstash", "docker", "ssh", "runpod", "vast", "daytona"] as const
+export const RUNNER_PLUGINS = ["local", "upstash", "boxd", "docker", "ssh", "runpod", "vast", "daytona"] as const
 export type RunnerPlugin = (typeof RUNNER_PLUGINS)[number]
 
 export const PLUGIN_IDS = [...HARNESS_PLUGINS, ...RUNNER_PLUGINS] as const
@@ -40,6 +40,7 @@ export const PLUGINS: readonly PluginInfo[] = [
   { id: "opencode", kind: "harness", name: "OpenCode", blurb: "The open-source OpenCode agent. Runs tasks only." },
   { id: "local", kind: "runner", name: "This computer", blurb: "Agents run in folders on the computer that runs Box Yard. Not sandboxed." },
   { id: "upstash", kind: "runner", name: "Upstash boxes", blurb: "Cloud sandboxes from Upstash Box. Needs an Upstash Box API key." },
+  { id: "boxd", kind: "runner", name: "boxd machines", blurb: "Hardware-isolated Linux VMs from boxd.sh, with node, git and Claude Code built in. Needs a boxd API key." },
   { id: "docker", kind: "runner", name: "Docker", blurb: "A container per project on this computer. Needs Docker running." },
   { id: "ssh", kind: "runner", name: "SSH machines", blurb: "Your own computers, reached over SSH." },
   { id: "runpod", kind: "runner", name: "RunPod", blurb: "GPU pods per project. Needs a RunPod API key.", gpu: true },

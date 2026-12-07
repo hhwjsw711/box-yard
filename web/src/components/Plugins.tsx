@@ -17,6 +17,7 @@ const ICON: Record<PluginId, LucideIcon> = {
   opencode: Bot,
   local: Laptop,
   upstash: Cloud,
+  boxd: Cloud,
   docker: Container,
   ssh: Server,
   runpod: Cpu,
