@@ -60,3 +60,5 @@ Long threads must stay fast while typing and while SSE events stream in.
 - **No broad `:has()` on a list's container.** A `has-[…]`/`group-has-[…]` whose argument can match any descendant (`:not(…)`, no leading `>`) makes Chrome restyle the container's whole subtree on every inserted row, which cost 50–120 ms a message in long chats (#301). Use a child-scoped `has-[>…]` on one row, or React state. Measure with `scripts/perf/long-transcript.mjs`.
 - Views that read a list once (like the command palette) pass `QUIET` from `lib/queries.ts` to the list hooks, so they don't re-render on every live update.
 - **Rarely opened surfaces stay out of the first load.** Settings and a project's settings load through `lazyPart` (`components/LazyPart.tsx`), warmed in the background once the app settles. Don't import from `SettingsDialog` or `ProjectView` statically in code the first screen loads; `test/bundle-split.test.ts` fails if one comes back. `scripts/perf/first-load.mjs` measures it. An app-level UI test that opens one and checks it in the same render awaits `warmLazyParts()` in `beforeAll` first.
+
+> AI生成

@@ -21,6 +21,17 @@ export const GITHUB_TOKEN_VARS = ["GH_TOKEN", "GITHUB_TOKEN"] as const
 /** The git author and committer env vars: they beat any user.name/user.email config, so a repo's can't change who commits. */
 export const GIT_AUTHOR_VARS = ["GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL"] as const
 
+/** Server env vars that become every turn's defaults (see turnEnv): an Anthropic-compatible endpoint (a DeepSeek
+ *  gateway, a proxy) and the Claude Code tunings that go with it. A fixed allowlist on purpose: nothing else in Box
+ *  Yard's own environment leaks into a task's env, and a project's or task's own env var always wins. */
+const TURN_ENV_DEFAULT_VARS = [
+  "ANTHROPIC_BASE_URL",
+  "MAX_THINKING_TOKENS",
+  "CLAUDE_CODE_SUBAGENT_MODEL",
+  "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC",
+  "CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+] as const
+
 export interface TurnEnv {
   env: Record<string, string>
   /** Vars the runner removes from its own environment before adding `env`. */
@@ -117,6 +128,9 @@ export function turnEnv(
     env.GIT_AUTHOR_NAME = env.GIT_COMMITTER_NAME = base.author.name
     env.GIT_AUTHOR_EMAIL = env.GIT_COMMITTER_EMAIL = base.author.email
   }
+  // Server defaults fill the gaps a cloud box has (its own env is bare): without this, a turn on a box doesn't know
+  // the server's Anthropic-compatible endpoint and calls api.anthropic.com with the gateway's key.
+  for (const k of TURN_ENV_DEFAULT_VARS) if (!(k in env) && process.env[k]) env[k] = process.env[k]!
   const unsetEnv = [...CLAUDE_CREDENTIAL_VARS, ...GITHUB_TOKEN_VARS].filter((v) => !(v in env))
   return { env, unsetEnv, claudeFrom: Object.keys(ownClaude).length ? "project" : Object.keys(claude).length ? "global" : null }
 }

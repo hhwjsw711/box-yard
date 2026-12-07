@@ -102,3 +102,5 @@ npm run test:fast
 ```
 
 No new mirror tests were added for prose changes. Paid cloud smoke checks, real login/refresh requests, live database/settings changes and deployment were intentionally excluded. The full/slow suites remain outside this merge gate.
+
+> AI生成

@@ -359,3 +359,5 @@ ship's helm, which are Box Yard's own: see [licenses/lucide.txt](licenses/lucide
 </div>
 
 Task harnesses: [Claude Code](https://code.claude.com/docs/en/overview), [Codex](docs/codex.md), [Cursor](docs/cursor.md), and [OpenCode](docs/opencode.md). New adapters must cover the [harness integration inventory](docs/harness-integration.md).
+
+> AI生成

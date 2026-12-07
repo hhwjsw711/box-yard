@@ -143,3 +143,5 @@ what it's based on, and where each surface stands. The shared pieces are in `web
 - **Toasts, the dictation bar and the voice bar are status strips, not surfaces.** Each keeps its own dismiss, not
   `DismissButton`. Every toast's is a ✕ top right, after any action (Undo): a 44px target drawn as a 32px chip, named
   "Dismiss". It only dismisses, never runs the action or opens the task (`DismissToast` in `Toasts.tsx`).
+
+> AI生成

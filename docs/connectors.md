@@ -123,3 +123,5 @@ Every change is broadcast as a `connectors` event with the full list (no values)
 ## Coming next
 
 - **Codex, Cursor and OpenCode sessions.** They get no external MCP server yet. Codex takes them as `-c mcp_servers.<name>.*` (command, args, env, or url with `bearer_token_env_var`), so it's the next one. OpenCode receives only Box Yard's worker MCP server; see [its supported behavior](opencode.md).
+
+> AI生成
