@@ -64,3 +64,5 @@ Remove the server in Box Yard, then remove the app at <https://myaccount.google.
 - Google's Workspace MCP send tools may be gated for some accounts.
 
 Sources: [Configure the Google Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers) · [Workspace MCP tools](https://developers.google.com/workspace/guides/mcp-server-tools) · [A1-x-Tech/mcp-google-gmail](https://github.com/A1-x-Tech/mcp-google-gmail) · [shinzo-labs/gmail-mcp](https://github.com/shinzo-labs/gmail-mcp)
+
+> AI生成

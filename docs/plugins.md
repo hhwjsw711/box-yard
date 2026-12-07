@@ -33,3 +33,5 @@ On the first start that knows about plugins, an existing install adds what it al
 - The default provider.
 
 A saved key on its own doesn't add a provider. A fresh install starts with nothing added, and the setup card asks.
+
+> AI生成

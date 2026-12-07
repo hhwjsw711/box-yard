@@ -33,3 +33,5 @@ The append-only migration adds the nullable type column and a trigger preventing
 Missing original turn placement/provider records, missing ancestors, cross-project links, cycles or conflicting persisted types block descendant creation/placement with a clear error. Ambiguous legacy top-level tasks may continue their own work, but cannot spawn until authoritative original lineage exists; changing a runner or retrying does not erase this restriction. Starting a new top-level task intentionally selects a new origin. This conservative compatibility behavior can leave old trees waiting for review.
 
 This boundary governs server-orchestrated task placement. It does not undo past execution, harden containers, restrict a task's network/process capabilities inside its environment, or authorize an agent to control manager tools. Mock mode's folder providers simulate runner types for development and tests; they provide no physical isolation. Regression fixtures use inert provider routing and do not execute live agents or contact providers.
+
+> AI生成

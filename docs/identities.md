@@ -219,3 +219,5 @@ A token or key itself is never taken through a tool: it goes in Settings › Ide
 Every change is broadcast as an `identities` event.
 
 GPG signing is shipped for the local runner only; see [GPG on the local runner](#gpg-on-the-local-runner).
+
+> AI生成

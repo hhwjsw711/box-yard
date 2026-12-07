@@ -118,3 +118,5 @@ npx tsx scripts/perf/captain-task-loop.ts --summarize base.json warm.json
 ```
 
 Afterwards, remove the runs' session folders under `~/.claude/projects` (named after the scratch data folders).
+
+> AI生成

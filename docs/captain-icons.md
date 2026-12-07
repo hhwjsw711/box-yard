@@ -52,3 +52,5 @@ the ends. Esc clears the search, then closes the picker, before the dialog aroun
 The catalogue's icons other than the cap and the helm are [Lucide](https://lucide.dev)'s, under the ISC licence. A few
 of them come from Feather and are under MIT. Both licences are in [`licenses/lucide.txt`](../licenses/lucide.txt), and
 both are compatible with this repository's MIT licence.
+
+> AI生成
