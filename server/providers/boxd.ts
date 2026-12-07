@@ -316,7 +316,7 @@ export class BoxdProvider implements BoxProvider {
   /** The machines this Box Yard made, by name prefix: any install of it on the account, labeled or not. */
   private async ours(): Promise<{ id: string; name: string; status: string }[]> {
     const all = await retry(() => this.api().then((boxd) => boxd.machines.list()))
-    return all.filter((m) => m.name.startsWith(NAME_PREFIX) && m.status !== "destroyed")
+    return all.filter((m: { id: string; name: string; status: string }) => m.name.startsWith(NAME_PREFIX) && m.status !== "destroyed")
   }
 
   /** Machines carrying this install's label ("by-…"), as box ids: the leftover sweep's list, and no other install's. */
@@ -324,7 +324,7 @@ export class BoxdProvider implements BoxProvider {
     const pairs = boxdLabelPairs([label])
     if (!Object.keys(pairs).length) return []
     const machines = await retry(() => this.api().then((boxd) => boxd.machines.list({ labels: pairs })))
-    return machines.filter((m) => m.status !== "destroyed").map((m) => `${BOXD_BOX_PREFIX}${m.id}`)
+    return machines.filter((m: { id: string; status: string }) => m.status !== "destroyed").map((m: { id: string }) => `${BOXD_BOX_PREFIX}${m.id}`)
   }
 
   async liveIds(): Promise<string[]> {
