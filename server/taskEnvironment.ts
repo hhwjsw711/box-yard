@@ -6,10 +6,10 @@ import { providerOf, type BoxProvider } from "./providers/types.js"
 
 // Physical providers, not the UI's broad "gpu"/"box" runner categories. In particular AutoProvider's local
 // folders are local, never Upstash. SSH is one type; this policy does not introduce per-machine isolation.
-export const ENVIRONMENT_TYPES = ["upstash", "docker", "local", "ssh", "runpod", "vast", "daytona"] as const
+export const ENVIRONMENT_TYPES = ["upstash", "boxd", "docker", "local", "ssh", "runpod", "vast", "daytona"] as const
 export type EnvironmentType = typeof ENVIRONMENT_TYPES[number]
 const environmentType = (value: unknown): EnvironmentType | null => ENVIRONMENT_TYPES.includes(value as EnvironmentType) ? value as EnvironmentType : null
-export const environmentRunner = (type: EnvironmentType): Runner => type === "upstash" ? "box" : type === "runpod" || type === "vast" || type === "daytona" ? "gpu" : type
+export const environmentRunner = (type: EnvironmentType): Runner => type === "upstash" ? "box" : type === "boxd" ? "boxd" : type === "runpod" || type === "vast" || type === "daytona" ? "gpu" : type
 export const environmentGpu = (type: EnvironmentType): GpuProvider | null => environmentRunner(type) === "gpu" ? type as GpuProvider : null
 export const subtaskProviderProblem = (type: EnvironmentType): string | null => type === "runpod" || type === "vast"
   ? `Subtasks are not supported on ${type === "runpod" ? "RunPod" : "Vast.ai"} GPU boxes.`
