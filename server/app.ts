@@ -35,6 +35,7 @@ import { Auth } from "./auth.js"
 import { Redis } from "./redis.js"
 import { LocalProvider, LocalRunnerProvider, LocalRunnerRouter } from "./providers/local.js"
 import { UpstashProvider } from "./providers/upstash.js"
+import { BoxdProvider } from "./providers/boxd.js"
 import { AutoProvider } from "./providers/auto.js"
 import type { BoxProvider } from "./providers/types.js"
 import { redact, type CredentialStore } from "./credentials.js"
@@ -378,6 +379,9 @@ export function makeProvider(c: Config, credentials?: CredentialStore): BoxProvi
   if (c.provider === "upstash") return new UpstashProvider(c, credentials)
   const local = new LocalProvider(path.join(c.dataDir, "local-boxes"), c.claudeBin)
   if (!credentials || c.mock || c.boxProvider === "local") return local
+  // BOX_PROVIDER=boxd: new boxes are boxd machines, keyed by BOXD_API_KEY (env or Settings › Credentials).
+  const boxd = c.boxProvider === "boxd" || (credentials && credentials.get("boxdApiKey")) ? new BoxdProvider(c, credentials) : null
+  if (boxd) return new AutoProvider(local, new UpstashProvider(c, credentials), () => Boolean(credentials.get("upstashBoxApiKey")), boxd)
   return new AutoProvider(local, new UpstashProvider(c, credentials), () => Boolean(credentials.get("upstashBoxApiKey")))
 }
 

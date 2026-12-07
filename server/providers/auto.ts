@@ -1,28 +1,34 @@
 import type { WorkerSize } from "../../shared/types.js"
 import type { BoxHealth, BoxProvider, BoxSnapshotInfo, BoxUsageProbe, ExecResult } from "./types.js"
+import { isBoxdBox } from "./boxd.js"
 
-/** Local boxes are folders named local-<id> (LocalProvider.create); every other id is an Upstash box. */
+/** Local boxes are folders named local-<id> (LocalProvider.create); boxd boxes are `boxd-<id>; every other id is an Upstash box. */
 export const isLocalBox = (boxId: string) => boxId.startsWith("local-")
 
 /**
  * The provider when BOX_PROVIDER isn't set and the env has no UPSTASH_BOX_API_KEY: new boxes are Upstash boxes
  * once a key is saved in Settings › Credentials, and folders on this machine until then, with no restart. Every
- * box keeps going to the provider that made it, so saving or removing the key never strands a box.
+ * box keeps going to the provider that made it, so saving or removing a key never strands a box. A boxd machine
+ * (BOX_PROVIDER=boxd) is routed to by its `boxd-` id, whatever keys are set now.
  */
 export class AutoProvider implements BoxProvider {
   constructor(
     private readonly local: BoxProvider,
     private readonly upstash: BoxProvider,
     private readonly useUpstash: () => boolean,
+    private readonly boxd?: BoxProvider,
   ) {}
 
-  /** Where new boxes come from right now. */
+  /** Where new boxes come from right now. a boxd provider, when wired, takes the new boxes (BOX_PROVIDER=boxd). */
   private get active(): BoxProvider {
+    if (this.boxd) return this.boxd
     return this.useUpstash() ? this.upstash : this.local
   }
 
   of(boxId: string): BoxProvider {
-    return isLocalBox(boxId) ? this.local : this.upstash
+    if (isLocalBox(boxId)) return this.local
+    if (isBoxdBox(boxId) && this.boxd) return this.boxd
+    return this.upstash
   }
 
   get name() {
@@ -57,7 +63,7 @@ export class AutoProvider implements BoxProvider {
     return p.snapshot(boxId, name)
   }
   async deleteSnapshot(snapshotId: string): Promise<void> {
-    const p = isLocalBox(snapshotId) ? this.local : this.upstash
+    const p = isLocalBox(snapshotId) ? this.local : this.of(snapshotId)
     if (p.deleteSnapshot) await p.deleteSnapshot(snapshotId)
   }
   snapshotDirs(boxId: string) {
@@ -93,8 +99,9 @@ export class AutoProvider implements BoxProvider {
   destroy(boxId: string) {
     return this.of(boxId).destroy(boxId)
   }
-  /** Leftover boxes are only looked for on Upstash, and only once there's a key to look with. */
+  /** Leftover boxes are looked for where the new boxes come from (Upstash, or boxd, each by its key). */
   async listIds(label: string): Promise<string[]> {
+    if (this.boxd && this.boxd.listIds) return this.boxd.listIds(label)
     return this.useUpstash() && this.upstash.listIds ? this.upstash.listIds(label) : []
   }
   async usage(boxId: string): Promise<BoxUsageProbe> {

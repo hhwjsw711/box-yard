@@ -3,16 +3,16 @@
 // project's own on the computer that runs Box Yard (shared/docker.ts, docs/docker.md), or on one of Cody's own
 // computers over SSH, picked by label (shared/machines.ts, docs/machines.md).
 
-export const RUNNERS = ["box", "local", "gpu", "docker", "ssh"] as const
+export const RUNNERS = ["box", "local", "gpu", "docker", "ssh", "boxd"] as const
 export type Runner = (typeof RUNNERS)[number]
 
 /** Anything unknown (NULL from older rows, a typo) is "box", so a project only runs locally when someone chose it. */
-export const normalizeRunner = (v: unknown): Runner => (v === "local" || v === "gpu" || v === "docker" || v === "ssh" ? v : "box")
+export const normalizeRunner = (v: unknown): Runner => (v === "local" || v === "gpu" || v === "docker" || v === "ssh" || v === "boxd" ? v : "box")
 
 /** A task's own runner (Task.runsOn), which wins over its project's in both directions; null follows the project. */
-export const parseRunsOn = (v: unknown): Runner | null => (v === "local" || v === "box" || v === "gpu" || v === "docker" || v === "ssh" ? v : null)
+export const parseRunsOn = (v: unknown): Runner | null => (v === "local" || v === "box" || v === "gpu" || v === "docker" || v === "ssh" || v === "boxd" ? v : null)
 
-export const RUNNER_LABEL: Record<Runner, string> = { box: "Upstash box", local: "This computer", gpu: "GPU (RunPod, Vast.ai or Daytona)", docker: "Docker container", ssh: "SSH machine" }
+export const RUNNER_LABEL: Record<Runner, string> = { box: "Upstash box", local: "This computer", gpu: "GPU (RunPod, Vast.ai or Daytona)", docker: "Docker container", ssh: "SSH machine", boxd: "boxd machine" }
 
 /** "an Upstash box", "this computer", "a GPU pod", "a Docker container", "one of your SSH machines": for sentences. */
 export const RUNNER_PHRASE: Record<Runner, string> = {
@@ -21,6 +21,7 @@ export const RUNNER_PHRASE: Record<Runner, string> = {
   gpu: "a GPU pod (RunPod, Vast.ai or Daytona)",
   docker: "a Docker container on this computer",
   ssh: "one of your SSH machines",
+  boxd: "a boxd machine",
 }
 
 /**
@@ -35,12 +36,12 @@ export type SetupRunner = (typeof SETUP_RUNNERS)[number]
  * GPU runner with Daytona as its cloud, CPU only or with a GPU) and SSH machines. The first-run card offers only
  * SETUP_RUNNERS.
  */
-export const DEFAULT_PROVIDERS = ["local", "box", "docker", "daytona", "ssh"] as const
+export const DEFAULT_PROVIDERS = ["local", "box", "boxd", "docker", "daytona", "ssh"] as const
 export type DefaultProvider = (typeof DEFAULT_PROVIDERS)[number]
 
 export const isDefaultProvider = (v: unknown): v is DefaultProvider => (DEFAULT_PROVIDERS as readonly unknown[]).includes(v)
 
-export const DEFAULT_PROVIDER_LABEL: Record<DefaultProvider, string> = { local: "This computer", box: "Upstash boxes", docker: "Docker", daytona: "Daytona", ssh: "SSH machines" }
+export const DEFAULT_PROVIDER_LABEL: Record<DefaultProvider, string> = { local: "This computer", box: "Upstash boxes", boxd: "boxd machines", docker: "Docker", daytona: "Daytona", ssh: "SSH machines" }
 
 /** The runner a default provider's new projects get (Daytona's also get gpuProvider "daytona"). */
 export const providerRunner = (p: DefaultProvider): Runner => (p === "daytona" ? "gpu" : p)

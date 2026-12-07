@@ -87,7 +87,7 @@ function defaultCursorBin(): string {
   return !onPath && fs.existsSync(installed) ? installed : "cursor-agent"
 }
 
-export type ProviderName = "upstash" | "local"
+export type ProviderName = "upstash" | "local" | "boxd"
 
 export const config = {
   port: int("PORT", 3000),
@@ -124,6 +124,7 @@ export const config = {
   /** BOX_PROVIDER as set; empty means new boxes are Upstash boxes once a key is set (env or Settings › Credentials). */
   boxProvider: env.BOX_PROVIDER?.trim() ?? "",
   upstashBoxApiKey: env.UPSTASH_BOX_API_KEY ?? "",
+  boxdApiKey: env.BOXD_API_KEY ?? "",
   workerSnapshotId: env.WORKER_SNAPSHOT_ID ?? "",
   workerRuntime: env.WORKER_RUNTIME ?? "node",
   workerSize: size,

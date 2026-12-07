@@ -212,6 +212,10 @@ export class Setup {
       // BOX_PROVIDER=local's "boxes" are folders on this computer, where its own cursor-agent login works.
       return cursorKey || c.boxProvider === "local" ? null : noCursorKey
     }
+    if (runner === "boxd") {
+      // A boxd machine ships Claude Code, node and git; the turn's own keys ride task.json. Only the boxd key is needed.
+      return creds.boxdApiKey.state === "set" ? null : "boxd machines aren't set up: add a boxd API key in Settings › Box providers, or set BOXD_API_KEY"
+    }
     if (cli === "opencode") {
       if (runner === "docker") return cursorKey ? null : OPENCODE_LOGIN_HELP
       await this.refreshLocal()

@@ -1050,6 +1050,7 @@ function ProjectSettingsForm({
   // Under Runs on: what the runner picked does, not all five at once.
   const runsOn: Record<Runner, ReactNode> = {
     box: "Each agent runs in an isolated Upstash box.",
+    boxd: "Each agent runs in an isolated boxd machine (a hardware-isolated Linux VM with node, git and Claude Code built in).",
     local: (
       <>
         Agents run straight on the computer running Box Yard (its GPU, its logged-in claude and gh), each task in its own folder in {server.data?.localDir ?? "~/boxyard-workspaces"}, {defaults?.localAgents ?? 2} at a time (Tasks

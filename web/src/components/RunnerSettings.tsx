@@ -29,7 +29,7 @@ export interface PlainSettings {
   row: (k: keyof Settings) => { hint: ReactNode; changed: boolean }
 }
 
-const PROVIDER_SECTION: Record<DefaultProvider, SettingsSection> = { local: "local", box: "upstash", docker: "docker", daytona: "daytona", ssh: "machines" }
+const PROVIDER_SECTION: Record<DefaultProvider, SettingsSection> = { local: "local", box: "upstash", boxd: "upstash", docker: "docker", daytona: "daytona", ssh: "machines" }
 
 export function RunnerSettings({ fid, onSection, dirtySections, active, settings }: {
   fid: (k: string) => string

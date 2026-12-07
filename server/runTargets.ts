@@ -38,13 +38,13 @@ export interface RunTargetDeps {
 /** The "@" list for the Coordinator (no project) or a project's Captain (its identity may rule runners out). */
 export async function listRunTargets(d: RunTargetDeps, projectId?: string | null): Promise<RunTarget[]> {
   const problem = (r: Runner, cloud?: GpuProvider) => d.runnerProblem(r, cloud).catch((err: Error) => err.message)
-  const [[local, box, docker, gpu], clouds] = await Promise.all([
-    Promise.all((["local", "box", "docker", "gpu"] as const).map((r) => problem(r))),
+  const [[local, box, boxd, docker, gpu], clouds] = await Promise.all([
+    Promise.all((["local", "box", "boxd", "docker", "gpu"] as const).map((r) => problem(r))),
     d.gpu ? Promise.all(GPU_PROVIDERS.map((cloud) => problem("gpu", cloud))) : null,
   ])
   const { machines, settings } = d.machines()
   return buildRunTargets({
-    problems: { local: local!, box: box!, docker: docker!, gpu: gpu! },
+    problems: { local: local!, box: box!, boxd: boxd!, docker: docker!, gpu: gpu! },
     machines,
     localLabel: settings.localLabel,
     hidden: d.hidden,
