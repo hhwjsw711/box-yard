@@ -9,3 +9,4 @@ data-demo/
 
 # Agent scratch files (once leaked a password into history; never track)
 .temp/
+data-*/
